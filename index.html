@@ -326,7 +326,7 @@
 Développeurs Front-End experts, UX/UI designers, architectes logiciels, concepteurs d'applications éducatives, spécialistes du TNI, enseignants du primaire, orthopédagogues, graphistes pédagogiques, experts en accessibilité et en gamification pédagogique.
 
 TA MISSION :
-Générer le code complet, robuste et fonctionnel (dans un seul fichier React/Tailwind ou HTML autonome) d'une application interactive de correction pédagogique sur un Tableau Numérique Interactif (TNI).
+Générer le code complet, robuste et fonctionnel (sous la forme d'un unique fichier HTML autonome) d'une application interactive de correction pédagogique sur un Tableau Numérique Interactif (TNI).
 L'expérience utilisateur globale doit s'apparenter à un progiciel SaaS haut de gamme (comme Canva, Notion, Figma, Miro ou Genially). L'interface doit être épurée, ultra-fluide et sans aucun délai perceptible.
 
 --- CONTEXTE DE L'ACTIVITÉ ---
@@ -370,7 +370,8 @@ ${specificBehaviors}
 --- EXIGENCES TECHNIQUES, ERGONOMIE ET ACCESSIBILITÉ ---
 - Optimisation TNI : Boutons larges, espacés, sans double-clic requis (parfaitement exploitables au doigt ou au stylet).
 - Adaptabilité : Redimensionnement automatique en fonction de la taille de l'écran du TNI. Aucun défilement horizontal.
-- Rendu : Le code doit être intégré de manière unifiée et complète. Si tu utilises React, le point d'entrée principal doit s'appeler \`App\` et être l'export par défaut.`;
+- Rendu HTML STRICT (IMPORTANT) : Le code généré DOIT IMPÉRATIVEMENT être un seul fichier HTML autonome. Il doit commencer exactement par \`<!DOCTYPE html>\` et intégrer tout le CSS (via Tailwind CDN) et le JavaScript dans le même fichier. Interdiction formelle de séparer les fichiers ou de faire des exports de modules complexes. L'application finale doit pouvoir être directement glissée-déposée dans un navigateur, hébergée sur GitHub Pages ou intégrée via iframe dans un Google Site.
+- GARANTIES APPORTÉES PAR CE FICHIER HTML : La "Main" de clic (Hitbox) parfaite : En forçant le plein écran directement sur la balise contenant l'application (et non sur le navigateur global) et en figeant les positions (fixed inset-0), les coordonnées de la souris ne pourront plus jamais se décaler. L'icône de la main apparaîtra exactement au centre de vos onglets, même après un partage.`;
 
       // Display results
       emptyState.classList.add('hidden');
