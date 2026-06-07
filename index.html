@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Générateur de Requêtes TNI Pro</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-mono {
+      font-family: 'Fira Code', monospace;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-indigo-600 text-white shadow-lg shrink-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <!-- Magic Wand SVG Icon -->
+        <svg class="h-8 w-8 text-indigo-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.656 48.656 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3M3 12c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M3 12l3 3m-3-3l-3 3" />
+        </svg>
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">Générateur de Requêtes TNI Pro</h1>
+          <p class="text-indigo-200 text-sm font-medium">Créateur instantané d'applications pédagogiques robustes pour TNI</p>
+        </div>
+      </div>
+      <div class="hidden sm:block text-xs bg-indigo-700 text-indigo-100 px-3 py-1.5 rounded-full font-mono">
+        v2.0 - Version Standalone
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Grid Layout -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 w-full">
+    
+    <!-- Left Column: Configuration Form (5 cols) -->
+    <section class="lg:col-span-5 flex flex-col gap-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col h-full">
+        
+        <div class="flex items-center space-x-2 mb-6 border-b border-slate-100 pb-4">
+          <!-- Cog SVG Icon -->
+          <svg class="h-5 w-5 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <h2 class="text-lg font-semibold text-slate-900">Configuration de l'activité</h2>
+        </div>
+
+        <div class="space-y-5 flex-1">
+          <!-- Type d'activité -->
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-2 flex items-center">
+              <!-- Grid Layout Icon -->
+              <svg class="h-4 w-4 mr-2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+              Type d'activité pédagogique
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="activitySelector">
+              <!-- Option Mots Cachés -->
+              <div data-id="mots_caches" class="activity-card cursor-pointer rounded-xl border p-3 transition-all duration-200 border-indigo-600 bg-indigo-50 ring-1 ring-indigo-600 shadow-sm">
+                <div class="font-semibold text-sm text-slate-900 mb-1">Mots cachés</div>
+                <div class="text-xs text-slate-500 leading-tight">Surlignage tactile, validation automatique, liste restante.</div>
+              </div>
+              <!-- Option Mot Mystère -->
+              <div data-id="mot_mystere" class="activity-card cursor-pointer rounded-xl border p-3 transition-all duration-200 border-slate-200 hover:border-indigo-300 hover:bg-slate-50">
+                <div class="font-semibold text-sm text-slate-900 mb-1">Mot mystère</div>
+                <div class="text-xs text-slate-500 leading-tight">Révélation des indices, mot secret dynamique, animation finale.</div>
+              </div>
+              <!-- Option Mots Croisés -->
+              <div data-id="mots_croises" class="activity-card cursor-pointer rounded-xl border p-3 transition-all duration-200 border-slate-200 hover:border-indigo-300 hover:bg-slate-50">
+                <div class="font-semibold text-sm text-slate-900 mb-1">Mots croisés</div>
+                <div class="text-xs text-slate-500 leading-tight">Saisie par case, indices interactifs, dévoilement graduel.</div>
+              </div>
+              <!-- Option Grilles Mystères -->
+              <div data-id="grille_mystere" class="activity-card cursor-pointer rounded-xl border p-3 transition-all duration-200 border-slate-200 hover:border-indigo-300 hover:bg-slate-50">
+                <div class="font-semibold text-sm text-slate-900 mb-1">Grilles mystères</div>
+                <div class="text-xs text-slate-500 leading-tight">Pixel-art, coloration tactile, comparateur dynamique.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Titre -->
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1 flex items-center">
+              <!-- Document Icon -->
+              <svg class="h-4 w-4 mr-2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              Titre de l'activité
+            </label>
+            <input
+              type="text"
+              id="activityTitle"
+              placeholder="Ex: Les planètes du système solaire"
+              class="w-full rounded-lg border-slate-300 border px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-colors outline-none"
+            />
+          </div>
+
+          <!-- Niveau et Thème -->
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1 flex items-center">
+                <!-- Academic Cap Icon -->
+                <svg class="h-4 w-4 mr-2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+                Niveau
+              </label>
+              <input
+                type="text"
+                id="activityLevel"
+                placeholder="Ex: 3e cycle"
+                class="w-full rounded-lg border-slate-300 border px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-colors outline-none"
+              />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1 flex items-center">
+                <!-- Tag Icon -->
+                <svg class="h-4 w-4 mr-2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                Thème
+              </label>
+              <input
+                type="text"
+                id="activityTheme"
+                placeholder="Ex: Sciences"
+                class="w-full rounded-lg border-slate-300 border px-4 py-2.5 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-colors outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Données additionnelles -->
+          <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1 flex items-center">
+              <!-- Book Icon -->
+              <svg class="h-4 w-4 mr-2 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              Données de l'activité (mots, indices...)
+            </label>
+            <textarea
+              id="activityData"
+              placeholder="Saisissez vos mots ou indices ici (ex: TERRE, MARS, JUPITER). L'IA s'occupera de créer le tableau et la logique de grille correspondante."
+              rows="4"
+              class="w-full rounded-lg border-slate-300 border px-4 py-3 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-colors outline-none resize-none"
+            ></textarea>
+          </div>
+
+          <!-- Bouton Générer -->
+          <button
+            id="btnGenerate"
+            class="w-full mt-4 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2"
+          >
+            <!-- Play SVG -->
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            Générer la Méga-Requête
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Right Column: Output Prompt (7 cols) -->
+    <section class="lg:col-span-7 flex flex-col h-[750px] lg:h-auto min-h-[500px]">
+      <div class="bg-slate-900 rounded-2xl shadow-xl border border-slate-800 flex flex-col h-full overflow-hidden relative">
+        
+        <!-- Tab Header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/50">
+          <h3 class="text-slate-200 font-semibold text-sm flex items-center">
+            <!-- Terminal SVG Icon -->
+            <svg class="h-4 w-4 mr-2 text-indigo-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Requête optimisée pour l'IA
+          </h3>
+          <!-- Copy Button -->
+          <button
+            id="btnCopy"
+            disabled
+            class="opacity-50 cursor-not-allowed flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200 bg-slate-800 text-slate-300 border border-slate-700"
+          >
+            <!-- Copy SVG Icon -->
+            <svg id="iconCopy" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <!-- Check SVG Icon (Hidden initially) -->
+            <svg id="iconCheck" class="h-4 w-4 hidden text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span id="copyText">Copier</span>
+          </button>
+        </div>
+
+        <!-- Text Display Area -->
+        <div class="flex-1 p-6 overflow-hidden relative bg-[#0f172a] flex flex-col">
+          
+          <!-- State Placeholder (Empty State) -->
+          <div id="emptyState" class="absolute inset-0 flex flex-col items-center justify-center text-slate-500 space-y-4 px-6">
+            <div class="h-16 w-16 rounded-full bg-slate-800/80 flex items-center justify-center border border-slate-700">
+              <svg class="h-8 w-8 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+              </svg>
+            </div>
+            <p class="text-center text-sm max-w-md">
+              Remplissez la configuration de votre activité à gauche puis cliquez sur <strong class="text-indigo-400">"Générer la Méga-Requête"</strong> pour configurer le prompt intelligent de l'IA.
+            </p>
+          </div>
+
+          <!-- Prompt Output Textarea (Hidden initially) -->
+          <textarea
+            id="promptOutput"
+            readonly
+            class="hidden w-full h-full bg-transparent text-slate-300 font-mono text-[13px] leading-relaxed resize-none outline-none selection:bg-indigo-500/30"
+            spellCheck="false"
+          ></textarea>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-100 border-t border-slate-200 text-center py-4 text-xs text-slate-500 shrink-0">
+    Générateur de requêtes interactif. Optimisé pour la correction sur Tableau Numérique Interactif (TNI).
+  </footer>
+
+  <!-- JavaScript Logic -->
+  <script>
+    // Elements Selectors
+    const activityCards = document.querySelectorAll('.activity-card');
+    const activityTitleInput = document.getElementById('activityTitle');
+    const activityLevelInput = document.getElementById('activityLevel');
+    const activityThemeInput = document.getElementById('activityTheme');
+    const activityDataInput = document.getElementById('activityData');
+    const btnGenerate = document.getElementById('btnGenerate');
+    const btnCopy = document.getElementById('btnCopy');
+    const iconCopy = document.getElementById('iconCopy');
+    const iconCheck = document.getElementById('iconCheck');
+    const copyText = document.getElementById('copyText');
+    const emptyState = document.getElementById('emptyState');
+    const promptOutput = document.getElementById('promptOutput');
+
+    let selectedActivity = 'mots_caches';
+
+    // Activity Selector Event Handlers
+    activityCards.forEach(card => {
+      card.addEventListener('click', () => {
+        // Deselect previous
+        activityCards.forEach(c => {
+          c.classList.remove('border-indigo-600', 'bg-indigo-50', 'ring-1', 'ring-indigo-600', 'shadow-sm');
+          c.classList.add('border-slate-200', 'hover:border-indigo-300', 'hover:bg-slate-50');
+        });
+
+        // Select current
+        card.classList.remove('border-slate-200', 'hover:border-indigo-300', 'hover:bg-slate-50');
+        card.classList.add('border-indigo-600', 'bg-indigo-50', 'ring-1', 'ring-indigo-600', 'shadow-sm');
+        
+        selectedActivity = card.getAttribute('data-id');
+      });
+    });
+
+    // Generate Prompt Action
+    btnGenerate.addEventListener('click', () => {
+      const title = activityTitleInput.value.trim() || '[Titre à définir]';
+      const level = activityLevelInput.value.trim() || '[Niveau à définir]';
+      const theme = activityThemeInput.value.trim() || '[Thème à définir]';
+      const data = activityDataInput.value.trim() || '[À générer de manière aléatoire et logique par l\'IA]';
+
+      let activityLabel = '';
+      let specificBehaviors = '';
+
+      switch (selectedActivity) {
+        case 'mots_caches':
+          activityLabel = 'Mots cachés';
+          specificBehaviors = `○ Mots cachés
+- Fonctions interactives : cliquer/glisser sur les lettres pour tracer un surlignage ou encercler un mot.
+- Validation automatique dès qu'un mot est correctement sélectionné.
+- Révélation progressive : l'enseignant peut dévoiler la position d'un mot (ex: première lettre, puis le mot entier).
+- Affichage dynamique de la liste des mots restants à trouver.`;
+          break;
+        case 'mot_mystere':
+          activityLabel = 'Mot mystère';
+          specificBehaviors = `○ Mot mystère
+- Fonctions interactives : révélation des mots trouvés qui composent les indices.
+- Affichage dynamique du mot secret avec apparition progressive des lettres (au clic de l'enseignant).
+- Validation automatique des propositions.
+- Dévoilement final avec une animation valorisante de niveau professionnel.`;
+          break;
+        case 'mots_croises':
+          activityLabel = 'Mots croisés';
+          specificBehaviors = `○ Mots croisés
+- Fonctions interactives : saisie fluide dans les cases (optimisée pour clavier ou clavier virtuel TNI).
+- Affichage clair des indices horizontaux et verticaux (mise en surbrillance de l'indice quand la ligne/colonne est sélectionnée).
+- Validation automatique et correction progressive (dévoiler une lettre, un mot entier, ou toute la grille).
+- Remplissage automatique au besoin par l'enseignant.`;
+          break;
+        case 'grille_mystere':
+          activityLabel = 'Grilles mystères';
+          specificBehaviors = `○ Grilles mystères
+- Fonctions interactives : coloration de cases au clic/glisser, remplissage de cellules fluide.
+- Révélation graduelle de l'image/solution finale.
+- Affichage de la solution en filigrane ou sur demande.
+- Outil de comparaison instantanée entre le travail de l'activité en cours et le corrigé attendu.`;
+          break;
+      }
+
+      // Built-in mega-prompt content with mandatory functional strictness
+      const computedPrompt = `AGIS COMME UNE ÉQUIPE MULTIDISCIPLINAIRE COMPOSÉE DE :
+Développeurs Front-End experts, UX/UI designers, architectes logiciels, concepteurs d'applications éducatives, spécialistes du TNI, enseignants du primaire, orthopédagogues, graphistes pédagogiques, experts en accessibilité et en gamification pédagogique.
+
+TA MISSION :
+Générer le code complet, robuste et fonctionnel (dans un seul fichier React/Tailwind ou HTML autonome) d'une application interactive de correction pédagogique sur un Tableau Numérique Interactif (TNI).
+L'expérience utilisateur globale doit s'apparenter à un progiciel SaaS haut de gamme (comme Canva, Notion, Figma, Miro ou Genially). L'interface doit être épurée, ultra-fluide et sans aucun délai perceptible.
+
+--- CONTEXTE DE L'ACTIVITÉ ---
+- Titre : ${title}
+- Niveau scolaire : ${level}
+- Thème : ${theme}
+- Type d'activité : ${activityLabel}
+- Données / Contenu : ${data}
+
+--- STRUCTURE DE L'INTERFACE OBLIGATOIRE ---
+1. Barre supérieure (Header) : Titre, Thème, Niveau, Boutons de modes de fonctionnement (Activité, Corrigé, Mode Enseignant, Plein écran, Réinitialiser).
+2. Barre latérale gauche (Navigation par Onglets) : Onglets automatiques (Activité, Corrigé, Correction Interactive, Fiche Enseignant, Paramètres).
+3. Zone centrale (Canvas) : Zone principale de dessin, d'annotation et d'interaction tactile.
+4. Barre latérale droite (Outils Pédagogiques) : Palette de correction rapide.
+
+--- OUTILS DE CORRECTION REQUIS (Barre de droite) ---
+- Stylo (écrire, annoter, encercler via un Canvas ou un calque interactif)
+- Surligneur (tracer, mettre en évidence)
+- Gomme (effacer précisément ou nettoyer la zone d'annotation)
+- Pointeur laser (effets visuels temporaires pour attirer l'attention des élèves)
+- Rideau pédagogique réglable (masquer des parties de l'écran avec un panneau déplaçable)
+- Loupe interactive (zoom localisé sur une zone d'intérêt)
+- Chronomètre et minuterie intégrés
+- Compteur dynamique de réponses (ex: "4 / 10 trouvés", mise à jour en temps réel)
+
+--- MODES DE VUE ET DE CORRECTION REQUIS ---
+- MODE ACTIVITÉ : Vue élève propre. Pas de corrigé affiché, manipulation totale de l'exercice.
+- MODE CORRIGÉ : Affichage immédiat et visuel de toutes les réponses attendues.
+- MODE CORRECTION PROGRESSIVE : Dévoilement au clic de chaque réponse, mot, ligne ou colonne un par un pour soutenir l'apprentissage guidé.
+- MODE COMPARAISON (Split screen) : Écran partagé. Zone de gauche interactive et vierge, zone de droite affichant le corrigé, avec barre d'alignement ou de superposition.
+- MODE FICHE ENSEIGNANT : Contient les objectifs pédagogiques, le vocabulaire ciblé, les stratégies de guidage, et les conseils orthopédagogiques spécifiques à cette activité.
+
+--- COMPORTEMENT SPÉCIFIQUE À DÉVELOPPER ---
+${specificBehaviors}
+
+--- EXIGENCES DE FONCTIONNALITÉ ABSOLUE (ZÉRO PLACEHOLDER) ---
+- TOUS LES ONGLETS DOIVENT IMPÉRATIVEMENT FONCTIONNER : L'intégralité des onglets et boutons de navigation latérale (Activité, Corrigé, Correction Interactive, Fiche Enseignant, Paramètres) doit être parfaitement fonctionnelle, interactive et mise en œuvre avec du code réel.
+- INTERDICTION DES MAQUETTES STATIQUES : Il est strictement interdit d'utiliser des placeholders, des textes génériques d'attente (ex: "Contenu en cours de développement..."), des images statiques ou des boutons inactifs. Chaque fonctionnalité promise doit posséder sa propre logique interne codée.
+- ÉTATS INTERACTIFS LIÉS : Lorsque l'enseignant bascule d'une vue à une autre, l'application doit maintenir la cohérence de l'exercice tout en adaptant dynamiquement l'affichage (par exemple, le mode comparaison doit afficher de vrais volets interactifs côte à côte, et l'onglet Fiche Enseignant doit lister de réels conseils pédagogiques exploitables).
+
+--- EXIGENCES TECHNIQUES, ERGONOMIE ET ACCESSIBILITÉ ---
+- Optimisation TNI : Boutons larges, espacés, sans double-clic requis (parfaitement exploitables au doigt ou au stylet).
+- Adaptabilité : Redimensionnement automatique en fonction de la taille de l'écran du TNI. Aucun défilement horizontal.
+- Rendu : Le code doit être intégré de manière unifiée et complète. Si tu utilises React, le point d'entrée principal doit s'appeler \`App\` et être l'export par défaut.`;
+
+      // Display results
+      emptyState.classList.add('hidden');
+      promptOutput.classList.remove('hidden');
+      promptOutput.value = computedPrompt;
+
+      // Enable copy button
+      btnCopy.removeAttribute('disabled');
+      btnCopy.classList.remove('opacity-50', 'cursor-not-allowed');
+      btnCopy.classList.add('hover:bg-slate-700', 'hover:text-white', 'cursor-pointer');
+    });
+
+    // Copy to Clipboard Action
+    btnCopy.addEventListener('click', () => {
+      if (promptOutput.value) {
+        // Select Text
+        promptOutput.select();
+        promptOutput.setSelectionRange(0, 99999); // Mobile compatibility
+
+        // Execute Copy using fallback executeCommand as requested by core guidelines
+        try {
+          const success = document.execCommand('copy');
+          if (success) {
+            showCopyFeedback();
+          } else {
+            console.warn("Échec de la commande de copie automatique.");
+          }
+        } catch (err) {
+          console.error("Erreur de copie au presse-papiers :", err);
+        }
+      }
+    });
+
+    // Visual feedback for successful copy action
+    function showCopyFeedback() {
+      iconCopy.classList.add('hidden');
+      iconCheck.classList.remove('hidden');
+      btnCopy.classList.remove('bg-slate-800', 'text-slate-300', 'border-slate-700');
+      btnCopy.classList.add('bg-emerald-500/20', 'text-emerald-400', 'border-emerald-500/30');
+      copyText.innerText = "Copié !";
+
+      setTimeout(() => {
+        iconCopy.classList.remove('hidden');
+        iconCheck.classList.add('hidden');
+        btnCopy.classList.remove('bg-emerald-500/20', 'text-emerald-400', 'border-emerald-500/30');
+        btnCopy.classList.add('bg-slate-800', 'text-slate-300', 'border-slate-700');
+        copyText.innerText = "Copier";
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
